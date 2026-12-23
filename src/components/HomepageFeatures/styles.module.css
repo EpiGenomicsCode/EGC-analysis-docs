@@ -1,10 +1,37 @@
 .features {
   display: flex;
   align-items: center;
-  padding: 2rem 0;
+  padding: 2.5rem 0 3rem;
   width: 100%;
 }
 
+.sectionSubtitle {
+  color: var(--ifm-color-emphasis-700);
+  max-width: 700px;
+  margin: 0.35rem auto 0;
+  font-size: 1rem;
+}
+
+.featureCardLink {
+  display: block;
+  height: 100%;
+  padding: 1rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.featureCardLink:hover {
+  color: inherit;
+  text-decoration: none;
+  transform: translateY(-2px);
+  border-color: var(--ifm-color-primary);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
 .featureSvg {
-  height: 200px;
+  height: 180px;
+  max-width: 100%;
 }

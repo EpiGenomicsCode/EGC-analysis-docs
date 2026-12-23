@@ -13,8 +13,8 @@ const katex = require('rehype-katex');
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
-  title: 'EGC Analysis Examples',
-  tagline: '⬇️ Browse by assay in the gallery of links below ⬇️',
+  title: 'EGC Analysis Docs',
+  tagline: '⬇️ Browse interactive tutorials by assay or generalized workflow below ⬇️',
   favicon: 'img/favicon.ico',
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
@@ -23,15 +23,15 @@ const config = {
   },
 
   // Set the production url of your site here
-  url: 'https://EpigenomicsCode.github.io',
+  url: 'https://EpiGenomicsCode.github.io',
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
-  baseUrl: '/egc-analysis-docs/',
+  baseUrl: '/EGC-analysis-docs/',
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
-  organizationName: 'EpigenomicsCode', // Usually your GitHub org/user name.
-  projectName: 'egc-analysis-docs', // Usually your repo name.
+  organizationName: 'EpiGenomicsCode', // Usually your GitHub org/user name.
+  projectName: 'EGC-analysis-docs', // Usually your repo name.
   onBrokenLinks: 'throw',
 
   // Even if you don't use internationalization, you can use this field to set
@@ -44,10 +44,13 @@ const config = {
 
   markdown: { // make scriptmanager-docs link shortcuts available to all markdown pages
     format: "mdx",
-    preprocessor: ({ filePath, fileContent }) => {
-      console.log("Injecting global markdown references into " + filePath);
+    preprocessor: ({ fileContent }) => {
       const fs = require("node:fs");
-      const links = fs.readFileSync("./docs/_scriptmanager_file_links.mdx");
+      const path = require("node:path");
+      const links = fs.readFileSync(
+        path.resolve(__dirname, "docs/_scriptmanager_file_links.mdx"),
+        "utf8"
+      );
       return fileContent + "\n" + links;
     },
   },
@@ -66,7 +69,7 @@ const config = {
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
           editUrl:
-            'https://github.com/EpigenomicsCode/egc-analysis-docs',
+            'https://github.com/EpiGenomicsCode/EGC-analysis-docs/tree/main/',
           // path: 'docs',
           showLastUpdateAuthor: true,
           showLastUpdateTime: true,
@@ -98,6 +101,12 @@ const config = {
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
+      docs: {
+        sidebar: {
+          hideable: true,
+          autoCollapseCategories: true,
+        },
+      },
       // // Replace with your project's social card
       // image: 'img/favicon.ico',
       // colorMode: {
@@ -114,7 +123,12 @@ const config = {
             type: 'docSidebar',
             sidebarId: 'tutorialSidebar',
             position: 'left',
-            label: 'Examples',
+            label: 'Tutorials',
+          },
+          {
+            to: '/workbench',
+            label: 'Workbench',
+            position: 'left',
           },
           // {to: '/blog', label: 'Blog', position: 'left'},
           // {
@@ -123,7 +137,7 @@ const config = {
           //   position: 'right',
           // },
           {
-            href: 'https://github.com/EpigenomicsCode',
+            href: 'https://github.com/EpiGenomicsCode',
             className: "header-github-link",
             position: 'right',
           },
@@ -163,11 +177,11 @@ const config = {
             items: [
               {
                 label: 'ScriptManager',
-                href: 'http://pughlab.mbg.cornell.edu/scriptmanager-docs',
+                href: 'https://pughlab.mbg.cornell.edu/scriptmanager-docs',
               },
               {
-                label: 'plotter',
-                href: 'http://github.com/CEGRcode/plotter',
+                label: 'GenoPlotter',
+                href: 'https://github.com/CEGRcode/GenoPlotter',
               },
               {
                 label: 'PEGR',
@@ -175,11 +189,11 @@ const config = {
               },
               {
                 label: 'STENCIL',
-                href: 'http://pughlab.mbg.cornell.edu/stencil',
+                href: 'https://pughlab.mbg.cornell.edu/stencil',
               },
               {
                 label: 'GenoPipe',
-                href: 'http://pughlab.mbg.cornell.edu/GenoPipe-docs',
+                href: 'https://pughlab.mbg.cornell.edu/GenoPipe-docs',
               },
             ],
           },
@@ -193,10 +207,8 @@ const config = {
     }),
   stylesheets: [
     {
-      href: 'https://cdn.jsdelivr.net/npm/katex@0.13.24/dist/katex.min.css',
+      href: 'https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css',
       type: 'text/css',
-      integrity:
-        'sha384-odtC+0UGzzFL/6PNoE8rX/SPcQDXBJ+uRepguP4QkPCm2LBxH3FA3y+fKSiJ+AmM',
       crossorigin: 'anonymous',
     },
     {

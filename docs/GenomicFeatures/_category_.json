@@ -1,0 +1,8 @@
+{
+  "label": "Genomic Features",
+  "position": 5,
+  "link": {
+    "type": "doc",
+    "id": "GenomicFeatures/index"
+  }
+}

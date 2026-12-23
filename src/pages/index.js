@@ -16,13 +16,18 @@ function HomepageHeader() {
           {siteConfig.title}
         </Heading>
         <p className="hero__subtitle">{siteConfig.tagline}</p>
-        {/* <div className={styles.buttons}>
+        <div className={clsx(styles.buttons, 'hero-cta-buttons')}>
           <Link
             className="button button--secondary button--lg"
             to="/docs/intro">
-            Docusaurus Tutorial - 5min ⏱️
+            Browse Analysis Tutorials
           </Link>
-        </div> */}
+          <Link
+            className="button button--outline button--secondary button--lg hero-secondary-cta"
+            to="/workbench">
+            Open Analysis Workbench
+          </Link>
+        </div>
       </div>
     </header>
   );
@@ -32,8 +37,8 @@ export default function Home() {
   const {siteConfig} = useDocusaurusContext();
   return (
     <Layout
-      title={`Hello from ${siteConfig.title}`}
-      description="Description will go into a meta tag in <head />">
+      title={siteConfig.title}
+      description="Interactive epigenomics analysis tutorials and ScriptManager workflows for ChIP-exo, ATAC-seq, MNase-seq, CoPRO, and cross-assay promoter profiling.">
       <HomepageHeader />
       <main>
         <HomepageFeatures />

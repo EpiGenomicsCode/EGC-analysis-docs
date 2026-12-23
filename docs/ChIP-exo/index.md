@@ -1,48 +1,56 @@
 ---
 sidebar_label: "ChIP-exo"
-sidebar_position: 3
+sidebar_position: 0
 ---
 
 import Link from '@docusaurus/Link';
+import ThemedImage from '@theme/ThemedImage';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 
 # ChIP-exo Tutorials
 
 *Also "ChIP-nexus"*
 
-<div class="tutorial-img-flow-container">
-  <img src="/img/assays/ChIP-exo.svg" alt="ChIP-exo cartoon" height="300" />
+<div className="tutorial-img-flow-container">
+  <ThemedImage
+    alt="ChIP-exo cartoon"
+    height="300"
+    sources={{
+      light: useBaseUrl('/img/assays/ChIP-exo.svg'),
+      dark: useBaseUrl('/img/assays/ChIP-exo_dark.svg'),
+    }}
+  />
 </div>
 
-## Read more:
+## Background Reading
 
-<Link href="https://enseqlopedia.com/wiki-entry/dna-sequencing-methods/dna-protein-interactions/chip-seqht-chipchip-exomint-chip/"
-  className="button button--primary"> ChIP-Seq/HT-ChIP/ChIP-exo/Mint-ChIP *(Enseqlopedia)* </Link>
-<Link href="https://pubmed.ncbi.nlm.nih.gov/23026909/"
-  className="button button--primary"> ChIP-exo 1.0 *(Rhee 2012)* </Link>
-<Link href="https://pubmed.ncbi.nlm.nih.gov/30030442/"
-  className="button button--primary"> ChIP-exo 5.0 *(Rossi 2018)* </Link>
+<div className="doc-btn-row">
+  <Link href="https://enseqlopedia.com/wiki-entry/dna-sequencing-methods/dna-protein-interactions/chip-seqht-chipchip-exomint-chip/" className="button button--primary">ChIP-Seq / ChIP-exo Overview (Enseqlopedia)</Link>
+  <Link href="https://pubmed.ncbi.nlm.nih.gov/23026909/" className="button button--secondary">ChIP-exo 1.0 (Rhee &amp; Pugh, 2012)</Link>
+  <Link href="https://pubmed.ncbi.nlm.nih.gov/30030442/" className="button button--secondary">ChIP-exo 5.0 (Rossi et al., 2018)</Link>
+</div>
 
-## Which tutorial should I start with?
+## Recommended Tutorial Path (YEP Reb1, `sacCer3`)
 
-We like for users unfamiliar with ScriptManager to start with the [heatmaps and composite plots tutorial][pileup] to get a quick feel for the types of figures you can make with your data. If you have not called peaks, eventually you may need to in order to have [**RefPTs**][glossary] for your publication Tag
+Every ChIP-exo tutorial in this section builds on real **Yeast Epigenome Project (YEP)** **Reb1** alignments (**`12141_filtered.bam`** Replicate 1 and **`12467_filtered.bam`** Replicate 2, `sacCer3`):
 
+1. **[Peak-Calling (`EGC-genetrack` + `CWPair` + `RepMatch`)](/docs/ChIP-exo/peak-calling-genetrack)** — Interactive 4-stage browser lab + native BAM peak calling, strand pairing &amp; replicate matching via [`EpiGenomicsCode/EGC-genetrack`](https://github.com/EpiGenomicsCode/EGC-genetrack) `v3.0.0`.
+2. **[Peak-Calling (`ChExMix`)](/docs/ChIP-exo/peak-calling-chexmix)** — Probabilistic mixture-model event calling &amp; motif subtype separation for multi-border footprints.
+3. **[Heatmaps &amp; Composite Plots](/docs/ChIP-exo/pileup)** — Interactive heatmap studio + `ScriptManager v0.15` &amp; `CEGRcode/GenoPlotter` Read 1 `5'` pileups.
+4. **[Genome Tracks (`bigWig`)](/docs/ChIP-exo/genome-tracks)** — Stranded `1-bp` Read 1 `5'` BigWig generation via direct Python (`pysam` + `pyBigWig`), `deepTools bamCoverage`, or `ScriptManager` + UCSC Kent.
 
-<!-- ## Which peak caller should I use? -->
+Or jump directly into the standalone **[Interactive Epigenomics Workbench](/workbench)** to inspect real YEP Reb1 loci (`chr12_divergent` &amp; `chr3_tandem`) live in your browser.
 
+---
 
-## Which RefPTs should I use?
+## Choosing Reference Points (`RefPTs`) &amp; Downstream Steps
 
-It is common practice to use peak calls for general heatmap generation but with ChIP-exo being base-pair resolution data and peak callers having imperfect resolution, a more exact and high resolution reference point can give you more interesting insights into your data.
+Choosing your downstream workflow depends on the biological class of your ChIP-exo target:
 
-For [**ssTFs**][glossary], there are usually [weblogos][glossary] representing the position-specific nucleotide preferences of the [TFBS][glossary]. If you are ChIP-ing one of these targets, you have the opportunity to get some higher resolution RefPTs by obtaining every instance of some motif in the genome (use [**FIMO**](https://meme-suite.org/meme/meme_5.5.5/tools/fimo)) to use as a RefPT for your heatmap and composite plots. You can even intersect your motif instances to keep the ones that overlap for a peak call to get the set of "bound" sites (obligatory disclaimer on thresholding caveats here). For ChIP-exo data, this will give you a better chance at observing the actual bp-resolution crosslinking profiles of a target. 
+- **Sequence-Specific Transcription Factors (ssTFs) — Recommend De Novo Motif Discovery:** Because ChIP-exo resolves **single-base-pair crosslinking barriers**, aligning reads to base-pair-exact motif centers is far sharper than aligning on peak midpoints alone. After calling peaks on **Replicate 1 (`12141`)**, run **[De Novo Motif Discovery (`MEME` &amp; `FIMO`)](/docs/GenomicFeatures/meme-motifs)** on narrow `±30 bp` peak windows, intersect genome-wide `FIMO` hits with peaks (`12141_Motif1_Bound.bed`), and verify nucleotide alignment with **[Four-Color Sequence Plots](/docs/GenomicFeatures/four-color)**.
+- **Broad Chromatin Factors (Histones, Remodelers, Pol II):** Factors without a discrete primary DNA sequence motif typically **skip de novo motif discovery** and align directly on chromatin or gene landmarks instead.
+- **Universal Next Step (All Targets) — Feature-Relative Peak Pileups:** Regardless of whether you immunoprecipitated an ssTF or a chromatin remodeler, run **[Peak-Pileups Relative to Genomic Features](/docs/GenomicFeatures/pileup)** to map where called binding sites sit relative to `TSSs`, promoters, `TESs`, and enhancer landmarks.
 
+## Handling Replicates Without Circular Reasoning
 
-## How should I handle replicates?
-
-This is an important question as there are many options available to you but some may create some *circular reasoning* when you test your hypothesis. One thing we like to do to avoid this is to call peaks or do whatever manipulations you want to build your [**RefPTs**][glossary] all based on one replicate. Then when you pileup and observe signal enrichment of the data, you can plot a different replicate that was held out from any [**RefPT**][glossary]-building to fairly perform comparisons.
-
-In other instances, you may need as much signal as you can get and you could consider [merging your BAM files][merge-bam].
-
-
-[glossary]: /docs/glossary
-[pileup]: pileup
+If you call peaks or build your RefPT sorting order on **`12141` (Rep 1)**, avoid testing signal enrichment on **`12141`** alone—that creates circular selection bias. Hold out **`12467` (Rep 2)** when ranking or plotting comparative occupancy, or require 2-replicate agreement with `EGC-genetrack repmatch`. See the **[Normalization &amp; Replicate Handling](/docs/Workflows/normalization)** workflow for depth scaling (`RPM/CPM`, `NCIS`, `DESeq2`) and BAM merging via `[merge-bam]`.

@@ -1,55 +1,68 @@
 # EGC Analysis Documentation Website
 
-https://EpigenomicsCode.github.io/egc-analysis-docs (may not be deployed yet)
+https://EpiGenomicsCode.github.io/EGC-analysis-docs/
 
 ## Dependencies
-Docusaurus is powered by [NodeJS](https://nodejs.org/en). You can set it up with the following [conda](https://anaconda.org/conda-forge/nodejs) command:
+
+Docusaurus requires Node.js (`>=20.0`, see `package.json`). You can install [NodeJS](https://nodejs.org/en) directly or via [conda-forge](https://anaconda.org/conda-forge/nodejs):
+
+```bash
+conda create -n docusaurus -c conda-forge nodejs=20
 ```
-conda create -n docusaurus -c conda-forge nodejs
-```
-After creating the environment above (do this once per machine), you can activate the environment anytime using
-```
+
+Activate the environment whenever you work on the docs:
+
+```bash
 conda activate docusaurus
 ```
 
 ## Docusaurus Instructions
 
-This website is built using [Docusaurus](https://docusaurus.io/), a modern static website generator. Use the following commands from within the repo directory (`cd /your/path/to/egc-analysis-docs`).
+This website is built using [Docusaurus](https://docusaurus.io/), a modern static website generator. Run the commands below from the repository root (`cd /your/path/to/EGC-analysis-docs`).
 
 ## Installation
 
+Install locked dependencies using `npm ci` (matching the committed `package-lock.json`), or `yarn` if using Yarn:
+
 ```bash
-yarn
+npm ci
+# or: yarn
 ```
 
 ## Local Development
 
 ```bash
-yarn start
+npm start
+# or: yarn start
 ```
 
-This command starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server.
+This starts a local development server at `http://localhost:3000/EGC-analysis-docs/` and reloads automatically as you edit files.
 
 ## Build
 
 ```bash
-yarn build
+npm run build
+# or: yarn build
 ```
 
-This command generates static content into the `build` directory and can be served using any static contents hosting service.
+This generates the production static site in `build/` (matching `baseUrl: '/EGC-analysis-docs/'`). You can preview it locally with `npm run serve`.
 
-## Deployment
+## Deployment (`EGC-analysis-docs`)
+
+GitHub Pages project URLs are **case-sensitive**, so the repository name (`EGC-analysis-docs`), `docusaurus.config.js` (`organizationName: 'EpiGenomicsCode'`, `projectName: 'EGC-analysis-docs'`, `baseUrl: '/EGC-analysis-docs/'`), and `gh-pages` deployment must stay aligned.
 
 Using SSH:
 
 ```bash
-USE_SSH=true yarn deploy
+USE_SSH=true npm run deploy
+# or: USE_SSH=true yarn deploy
 ```
 
-Not using SSH:
+Using HTTPS (`GIT_USER`):
 
 ```bash
-GIT_USER=<Your GitHub username> yarn deploy
+GIT_USER=<Your GitHub username> npm run deploy
+# or: GIT_USER=<Your GitHub username> yarn deploy
 ```
 
-If you are using GitHub pages for hosting, this command is a convenient way to build the website and push to the `gh-pages` branch.
+This builds `EGC-analysis-docs` and pushes the static output to the `gh-pages` branch for hosting at `https://EpiGenomicsCode.github.io/EGC-analysis-docs/`.
